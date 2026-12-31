@@ -1,0 +1,39 @@
+name: CI
+
+# Checks only. Netlify still builds and deploys main, stage and test.
+on:
+  pull_request:
+  push:
+    branches: [main, stage, test]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build production
+        run: npm run build
+      - name: Build test
+        run: npm run build
+        env:
+          VITE_APP_ENV: test
+      - name: Build stage
+        run: npm run build
+        env:
+          VITE_APP_ENV: stage
