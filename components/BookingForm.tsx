@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { submitForm } from '../utils/submitForm';
 
 interface FormData {
   // Step 1 - Student Details
@@ -183,15 +184,7 @@ const BookingForm: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(formData),
-        
-      });
+      await submitForm(GOOGLE_SCRIPT_URL, formData);
       console.log("Submitting data:", formData);
 
       setIsSubmitted(true);

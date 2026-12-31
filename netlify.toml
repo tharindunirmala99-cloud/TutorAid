@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Each environment is a Git branch:
+#   main  -> production (https://tutoraid.lk)
+#   stage -> STAGE
+#   test  -> TEST
+# Production sets no VITE_APP_ENV, so its build is unaffected.
+
+[context.test.environment]
+  VITE_APP_ENV = "test"
+
+[context.stage.environment]
+  VITE_APP_ENV = "stage"
