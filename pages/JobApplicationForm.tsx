@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { submitForm } from '../utils/submitForm';
 
 interface JobFormData {
   fullName: string;
@@ -89,14 +90,7 @@ const JobApplicationForm: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors', // or 'cors' if you set CORS headers in Apps Script
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify(formData),
-      });
+      await submitForm(GOOGLE_SCRIPT_URL, formData);
 
       // no-cors means you cannot read response – we assume success
       setIsSubmitted(true);

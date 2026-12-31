@@ -11,6 +11,7 @@ import BlogPage from './pages/BlogPage';
 import CareersPage from './pages/CareersPage';
 // import AIPromptSection from './components/AIPromptSection';
 import Footer from './components/Footer';
+import EnvironmentBadge from './components/EnvironmentBadge';
 //import SnowfallEffect from './components/Effects/SnowfallEffect';
 import "./index.css"
 import ScrollToTop from './components/Functions/ScrollToTop';
@@ -48,6 +49,7 @@ const App: React.FC = () => {
           </Routes>
         </main>
         <Footer />
+        <EnvironmentBadge />
       </div>
     </Router>
   );
