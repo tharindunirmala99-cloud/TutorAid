@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 
-const phone = '94706417886';
+const phone = '94711845024';
 const message = encodeURIComponent('Hello! I would like to get in touch.');
 const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
 
